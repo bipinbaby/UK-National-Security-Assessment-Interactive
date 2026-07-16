@@ -1,0 +1,106 @@
+{
+  "amazon": {
+    "region": "amazon",
+    "bbox": [
+      -75,
+      -16,
+      -45,
+      8
+    ],
+    "elevMin": 2.9002768993377686,
+    "elevMax": 4566.634765625,
+    "size": 512,
+    "zoom": 5
+  },
+  "congo": {
+    "region": "congo",
+    "bbox": [
+      9,
+      -6,
+      30,
+      6
+    ],
+    "elevMin": 21.274248123168945,
+    "elevMax": 1907.361083984375,
+    "size": 512,
+    "zoom": 6
+  },
+  "coralReefs": {
+    "region": "coralReefs",
+    "bbox": [
+      95,
+      -10,
+      140,
+      12
+    ],
+    "elevMin": 0.057777777314186096,
+    "elevMax": 2490.97509765625,
+    "size": 512,
+    "zoom": 5
+  },
+  "mangroves": {
+    "region": "mangroves",
+    "bbox": [
+      88,
+      0,
+      108,
+      22
+    ],
+    "elevMin": 0.2916666567325592,
+    "elevMax": 5527.1201171875,
+    "size": 512,
+    "zoom": 5
+  },
+  "himalayas": {
+    "region": "himalayas",
+    "bbox": [
+      76,
+      25,
+      93,
+      33
+    ],
+    "elevMin": 17.845333099365234,
+    "elevMax": 5844.1796875,
+    "size": 512,
+    "zoom": 8
+  },
+  "borealRussia": {
+    "region": "borealRussia",
+    "bbox": [
+      30,
+      52,
+      130,
+      68
+    ],
+    "elevMin": 3.6975998878479004,
+    "elevMax": 2052.27001953125,
+    "size": 512,
+    "zoom": 5
+  },
+  "borealCanada": {
+    "region": "borealCanada",
+    "bbox": [
+      -140,
+      48,
+      -55,
+      66
+    ],
+    "elevMin": 0.3410494029521942,
+    "elevMax": 2352.026123046875,
+    "size": 512,
+    "zoom": 5
+  },
+  "uk": {
+    "region": "uk",
+    "bbox": [
+      -6,
+      50,
+      2,
+      59
+    ],
+    "elevMin": 0.07397959381341934,
+    "elevMax": 705.3732299804688,
+    "size": 512,
+    "zoom": 7
+  }
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Critical Ecosystems at Risk — Voxel Earth</title>
+  <meta name="description" content="Interactive voxel visualization of global biodiversity loss and ecosystem collapse, based on the UK National Security Assessment.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@300;400;500;600&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Three.js via importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Config & Data (non-module, sets globals) -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+</head>
+<body>
+
+  <!-- ── Loading Screen ─────────────────────────────────────── -->
+  <div id="loader" class="loader visible">
+    <div class="loader-inner">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">Building voxel earth...</p>
+    </div>
+  </div>
+
+  <!-- ── Scroll Progress Bar ────────────────────────────────── -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- ── 3D Globe Container (fixed) ─────────────────────────── -->
+  <div id="globe-container" class="globe-container"></div>
+
+  <!-- ── Data Layer Switcher (fixed, bottom-left) ───────────── -->
+  <div id="layer-switcher" class="layer-switcher"></div>
+
+  <!-- ── Region Deep-Dive Overlay ─────────────────────────── -->
+  <div id="region-overlay" class="region-overlay">
+    <div class="region-overlay-backdrop"></div>
+    <div class="region-overlay-panel">
+      <button class="region-overlay-close" aria-label="Close">&times;</button>
+
+      <!-- Terrain canvas -->
+      <div class="region-terrain-container" id="terrain-container">
+        <div class="terrain-region-label">
+          <span class="terrain-label-name"></span>
+          <span class="terrain-label-sub"></span>
+        </div>
+        <span class="terrain-hint-overlay">Drag to orbit &middot; Scroll to zoom</span>
+
+        <!-- Primary slider — overlaid centered below the terrain -->
+        <div class="terrain-slider" id="terrain-slider"></div>
+      </div>
+
+      <!-- Region info bar -->
+      <div class="region-overlay-content">
+        <div class="region-overlay-header">
+          <span class="detail-number"></span>
+          <h2 class="detail-name"></h2>
+          <span class="detail-region"></span>
+        </div>
+
+        <div class="region-overlay-info">
+          <p class="detail-description"></p>
+
+          <div class="detail-stats">
+            <div class="detail-stat">
+              <span class="detail-stat-label">Transition Timescale</span>
+              <span class="detail-timescale"></span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat-label">Collapse From</span>
+              <span class="detail-collapse"></span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-stat-label">Confidence</span>
+              <span class="detail-confidence"></span>
+            </div>
+          </div>
+
+          <p class="detail-source-line">Source: <a class="detail-source" target="_blank" rel="noopener noreferrer"></a></p>
+        </div>
+
+        <!-- Per-region interactive widgets -->
+        <div class="region-widgets" id="region-widgets"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Content Sections (scroll over globe) ───────────────── -->
+  <main class="story-container">
+
+    <!-- 0. Hero -->
+    <section class="story-section story-hero" data-section="hero">
+      <div class="story-panel hero-panel">
+        <p class="eyebrow fade-up">UK National Security Assessment</p>
+        <h1 class="hero-title fade-up" data-delay="100">Critical Ecosystems<br>Are at Risk of Collapsing</h1>
+        <p class="hero-subtitle fade-up" data-delay="200">Six ecosystem regions are critical for national security given the likelihood and impact of their collapse. Explore the data.</p>
+        <div class="scroll-indicator fade-up" data-delay="400">
+          <span>Scroll to explore</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Scale of Loss -->
+    <section class="story-section" data-section="scale-of-loss">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Biodiversity Crisis</p>
+        <h2 class="section-title fade-up" data-delay="100">The Scale of Loss</h2>
+        <div class="counter-grid fade-up" data-delay="200">
+          <div class="counter-card">
+            <span class="counter-value" data-counter="73" data-suffix="%">0%</span>
+            <span class="counter-label">Wildlife population decline</span>
+            <span class="counter-period">1970 — 2020</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-value" data-counter="68" data-suffix="%">0%</span>
+            <span class="counter-label">Vertebrate species decline</span>
+            <span class="counter-period">Since 1970</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-value" data-counter="84" data-suffix="%">0%</span>
+            <span class="counter-label">Freshwater species decline</span>
+            <span class="counter-period">1970 — 2020</span>
+          </div>
+        </div>
+        <p class="body-text fade-up" data-delay="300">The rate of extinction is tens to hundreds of times higher than the average over the past 10 million years. A sixth mass extinction may be underway.</p>
+        <p class="source-tag fade-up" data-delay="350">Source: WWF Living Planet Report 2024 [Ref 4, 5]</p>
+      </div>
+    </section>
+
+    <!-- 2. Critical Ecosystems Overview -->
+    <section class="story-section" data-section="critical-ecosystems">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">6 Critical Regions</p>
+        <h2 class="section-title fade-up" data-delay="100">Ecosystems at Risk</h2>
+        <p class="body-text fade-up" data-delay="200">Severe degradation or collapse would drive displacement of millions, change global weather patterns, increase food and water scarcity, and drive geopolitical competition for remaining resources.</p>
+        <div class="eco-list fade-up" data-delay="300">
+          <div class="eco-chip" data-region="amazon"><span class="eco-dot" style="background:#006d30"></span>Amazon Rainforest</div>
+          <div class="eco-chip" data-region="congo"><span class="eco-dot" style="background:#356940"></span>Congo Basin</div>
+          <div class="eco-chip" data-region="coralReefs"><span class="eco-dot" style="background:#46645b"></span>Coral Reefs</div>
+          <div class="eco-chip" data-region="mangroves"><span class="eco-dot" style="background:#03ad50"></span>Mangroves</div>
+          <div class="eco-chip" data-region="himalayas"><span class="eco-dot" style="background:#7d9d92"></span>Himalayas</div>
+          <div class="eco-chip" data-region="borealRussia"><span class="eco-dot" style="background:#2a9d8f"></span>Boreal — Russia</div>
+          <div class="eco-chip" data-region="borealCanada"><span class="eco-dot" style="background:#9bd4a1"></span>Boreal — Canada</div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.8</p>
+      </div>
+    </section>
+
+    <!-- 3. Amazon Focus -->
+    <section class="story-section" data-section="amazon-focus">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Region 1</p>
+        <h2 class="section-title fade-up" data-delay="100">Amazon Rainforest</h2>
+        <p class="region-label fade-up" data-delay="150">Latin America</p>
+        <div class="gauge-container fade-up" data-delay="200">
+          <div class="gauge-bar">
+            <div class="gauge-fill" style="width: 68%"></div>
+            <div class="gauge-threshold" style="left: 80%"></div>
+          </div>
+          <div class="gauge-labels">
+            <span>0%</span>
+            <span class="gauge-current">17% current</span>
+            <span class="gauge-danger">20-25% threshold</span>
+          </div>
+        </div>
+        <p class="body-text fade-up" data-delay="300">The Amazon basin collapse would see it shifting to a drier savannah state. Currently at 17% deforestation against a 20-25% threshold for collapse when combined with temperature rises and forest fires.</p>
+        <div class="stat-row fade-up" data-delay="350">
+          <div class="stat-chip"><span class="stat-value">50-100</span><span class="stat-label">Year transition</span></div>
+          <div class="stat-chip"><span class="stat-value">2050</span><span class="stat-label">Collapse from</span></div>
+          <div class="stat-chip confidence-low"><span class="stat-value">Low</span><span class="stat-label">Confidence</span></div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.7-8 [Ref 9-13]</p>
+      </div>
+    </section>
+
+    <!-- 4. Congo Focus -->
+    <section class="story-section" data-section="congo-focus">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Region 2</p>
+        <h2 class="section-title fade-up" data-delay="100">Congo Basin</h2>
+        <p class="region-label fade-up" data-delay="150">Africa</p>
+        <p class="body-text fade-up" data-delay="200">The Congo rainforest is the second largest tropical forest. There is a high degree of uncertainty around timing and pathways of collapse, partly due to lack of data in the region.</p>
+        <div class="stat-row fade-up" data-delay="300">
+          <div class="stat-chip"><span class="stat-value">Uncertain</span><span class="stat-label">Transition</span></div>
+          <div class="stat-chip"><span class="stat-value">2050</span><span class="stat-label">Collapse from</span></div>
+          <div class="stat-chip confidence-low"><span class="stat-value">Low</span><span class="stat-label">Confidence</span></div>
+        </div>
+        <p class="source-tag fade-up" data-delay="350">Source: Nature Security Assessment ·p.8</p>
+      </div>
+    </section>
+
+    <!-- 5. Coral Reefs + Mangroves -->
+    <section class="story-section" data-section="coral-mangroves">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Regions 3 & 4</p>
+        <h2 class="section-title fade-up" data-delay="100">Coral Reefs & Mangroves</h2>
+        <p class="region-label fade-up" data-delay="150">South East Asia</p>
+        <p class="body-text fade-up" data-delay="200">There is a realistic possibility that we have unknowingly crossed thresholds already and irreversible collapse of coral reefs is inevitable, though impacts may not be visible for several years.</p>
+        <div class="dual-stat fade-up" data-delay="300">
+          <div class="stat-block">
+            <h3>Coral Reefs</h3>
+            <div class="stat-row">
+              <div class="stat-chip"><span class="stat-value">10 yrs</span><span class="stat-label">Transition</span></div>
+              <div class="stat-chip urgent"><span class="stat-value">2030</span><span class="stat-label">Collapse from</span></div>
+            </div>
+          </div>
+          <div class="stat-block">
+            <h3>Mangroves</h3>
+            <div class="stat-row">
+              <div class="stat-chip"><span class="stat-value">Uncertain</span><span class="stat-label">Transition</span></div>
+              <div class="stat-chip"><span class="stat-value">2050</span><span class="stat-label">Collapse from</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.7-8</p>
+      </div>
+    </section>
+
+    <!-- 6. Boreal Forests -->
+    <section class="story-section" data-section="boreal-forests">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Regions 5 & 6</p>
+        <h2 class="section-title fade-up" data-delay="100">Boreal Forests</h2>
+        <p class="region-label fade-up" data-delay="150">Russia & Canada</p>
+        <p class="body-text fade-up" data-delay="200">Boreal forests are critical carbon sinks. Their loss would release trapped carbon, exacerbating climate change. Both Russian and Canadian boreal forests face realistic possibility of collapse starting from 2030.</p>
+        <div class="stat-row fade-up" data-delay="300">
+          <div class="stat-chip"><span class="stat-value">40-100</span><span class="stat-label">Year transition</span></div>
+          <div class="stat-chip urgent"><span class="stat-value">2030</span><span class="stat-label">Collapse from</span></div>
+          <div class="stat-chip confidence-low"><span class="stat-value">Low</span><span class="stat-label">Confidence</span></div>
+        </div>
+        <p class="source-tag fade-up" data-delay="350">Source: Nature Security Assessment ·p.8</p>
+      </div>
+    </section>
+
+    <!-- 7. Himalayas -->
+    <section class="story-section" data-section="himalayas-focus">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Region 5</p>
+        <h2 class="section-title fade-up" data-delay="100">Himalayas</h2>
+        <p class="region-label fade-up" data-delay="150">Asia</p>
+        <p class="body-text fade-up" data-delay="200">The Himalayan ecosystem affects water supply for billions of people across South and East Asia. Its transition timescale is highly uncertain, ranging from 50 to 1000 years.</p>
+        <div class="stat-row fade-up" data-delay="300">
+          <div class="stat-chip"><span class="stat-value">50-1000</span><span class="stat-label">Year transition</span></div>
+          <div class="stat-chip urgent"><span class="stat-value">2030</span><span class="stat-label">Collapse from</span></div>
+          <div class="stat-chip confidence-medium"><span class="stat-value">Medium</span><span class="stat-label">Confidence</span></div>
+        </div>
+        <p class="source-tag fade-up" data-delay="350">Source: Nature Security Assessment ·p.8</p>
+      </div>
+    </section>
+
+    <!-- 8. Cascading Risks -->
+    <section class="story-section" data-section="cascading-risks">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Feedback Loop</p>
+        <h2 class="section-title fade-up" data-delay="100">Cascading Risks</h2>
+        <p class="body-text fade-up" data-delay="200">Ecosystem degradation triggers cascading effects through interconnected systems, creating feedback loops that amplify risk.</p>
+        <div class="cascade-flow fade-up" data-delay="300">
+          <!-- Feedback loop: visual return path from stage 4 back up to stage 1 -->
+          <svg class="cascade-loop" viewBox="0 0 44 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="cascade-loop-path" d="M40 97 C 6 97 6 97 6 86 L 6 14 C 6 3 6 3 40 3"
+                  fill="none" stroke-width="2" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="cascade-loop-head" aria-hidden="true"></span>
+
+          <div class="cascade-stage">
+            <span class="cascade-num">1</span>
+            <h3>Ecosystem Degradation</h3>
+            <p>Reduced water, food production, carbon release</p>
+          </div>
+          <div class="cascade-arrow" aria-hidden="true"></div>
+          <div class="cascade-stage">
+            <span class="cascade-num">2</span>
+            <h3>Physical & Biological Impacts</h3>
+            <p>Crop failures, natural disasters, disease outbreaks</p>
+          </div>
+          <div class="cascade-arrow" aria-hidden="true"></div>
+          <div class="cascade-stage">
+            <span class="cascade-num">3</span>
+            <h3>Human Security Impacts</h3>
+            <p>Food insecurity, migration, poverty, political instability</p>
+          </div>
+          <div class="cascade-arrow" aria-hidden="true"></div>
+          <div class="cascade-stage">
+            <span class="cascade-num">4</span>
+            <h3>International Security</h3>
+            <p>Interstate conflict, geopolitical competition, economic disruption</p>
+          </div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.6</p>
+      </div>
+    </section>
+
+    <!-- 9. Planetary Boundaries -->
+    <section class="story-section" data-section="planetary-boundaries">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Stockholm Resilience Centre 2023</p>
+        <h2 class="section-title fade-up" data-delay="100">Planetary Boundaries</h2>
+        <div class="boundary-summary fade-up" data-delay="200">
+          <div class="boundary-stat crossed">
+            <span class="boundary-num" data-counter="6">0</span>
+            <span class="boundary-label">of 9 boundaries crossed</span>
+          </div>
+        </div>
+        <div class="boundary-grid fade-up" data-delay="300">
+          <div class="boundary-chip crossed">Biosphere integrity</div>
+          <div class="boundary-chip crossed">Climate change</div>
+          <div class="boundary-chip crossed">Land-system change</div>
+          <div class="boundary-chip crossed">Freshwater change</div>
+          <div class="boundary-chip crossed">Biogeochemical flows</div>
+          <div class="boundary-chip crossed">Novel entities</div>
+          <div class="boundary-chip safe">Stratospheric ozone</div>
+          <div class="boundary-chip safe">Aerosol loading</div>
+          <div class="boundary-chip safe">Ocean acidification</div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.5</p>
+      </div>
+    </section>
+
+    <!-- 10. Security Risks -->
+    <section class="story-section" data-section="security-risks">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">National Security</p>
+        <h2 class="section-title fade-up" data-delay="100">Security Risk Cascade</h2>
+        <div class="security-stats fade-up" data-delay="200">
+          <div class="security-stat">
+            <span class="stat-value" data-counter="1.9" data-suffix="%">0%</span>
+            <span class="stat-label">more migrate per 1% food insecurity</span>
+          </div>
+          <div class="security-stat">
+            <span class="stat-value">1.6</span>
+            <span class="stat-label">Earths needed for current consumption</span>
+          </div>
+          <div class="security-stat">
+            <span class="stat-value" data-prefix="£" data-counter="87" data-suffix="bn">£0bn</span>
+            <span class="stat-label">annual UK ecosystem services value</span>
+          </div>
+        </div>
+        <div class="risk-grid fade-up" data-delay="300">
+          <div class="risk-chip">Migration</div>
+          <div class="risk-chip">Organised Crime</div>
+          <div class="risk-chip">Non-state Actors</div>
+          <div class="risk-chip">State Threats</div>
+          <div class="risk-chip">Pandemic Risk</div>
+          <div class="risk-chip">Economic Insecurity</div>
+          <div class="risk-chip">Geopolitical Competition</div>
+          <div class="risk-chip">Political Polarisation</div>
+          <div class="risk-chip">Conflict & Escalation</div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.9 [Ref 3, 14, 15]</p>
+      </div>
+    </section>
+
+    <!-- 11. UK Perspective -->
+    <section class="story-section" data-section="uk-perspective">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">United Kingdom</p>
+        <h2 class="section-title fade-up" data-delay="100">UK Food Security</h2>
+        <p class="body-text fade-up" data-delay="200">The UK is unable to be food self-sufficient at present, based on current diets and prices. Ecosystem collapse affecting major food producing regions would drive up global food prices.</p>
+        <div class="food-stats fade-up" data-delay="300">
+          <div class="food-stat">
+            <span class="stat-value" data-counter="40" data-suffix="%">0%</span>
+            <span class="stat-label">Food imported from overseas</span>
+          </div>
+          <div class="food-stat">
+            <span class="stat-value" data-counter="25" data-suffix="%">0%</span>
+            <span class="stat-label">Imports from Europe</span>
+          </div>
+          <div class="food-stat">
+            <span class="stat-value" data-counter="18" data-suffix="%">0%</span>
+            <span class="stat-label">Animal feed from SA soy</span>
+          </div>
+          <div class="food-stat">
+            <span class="stat-value" data-counter="50" data-suffix="%">0%</span>
+            <span class="stat-label">Products with palm oil</span>
+          </div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.10 [Ref 16-18]</p>
+      </div>
+    </section>
+
+    <!-- 12. Call to Action -->
+    <section class="story-section" data-section="call-to-action">
+      <div class="story-panel">
+        <p class="eyebrow fade-up">Kunming-Montreal Framework</p>
+        <h2 class="section-title fade-up" data-delay="100">Halt & Reverse by 2030</h2>
+        <p class="body-text fade-up" data-delay="200">Parties to the UN Convention on Biological Diversity agreed targets to halt and reverse biodiversity loss by 2030.</p>
+        <div class="target-list fade-up" data-delay="300">
+          <div class="target-item">
+            <span class="target-value">30%</span>
+            <span class="target-text">Global land and ocean protected by 2030</span>
+          </div>
+          <div class="target-item">
+            <span class="target-value">30%</span>
+            <span class="target-text">Global nature under restoration by 2030</span>
+          </div>
+          <div class="target-item">
+            <span class="target-value">$700bn</span>
+            <span class="target-text">Finance mobilised to close funding gap</span>
+          </div>
+          <div class="target-item">
+            <span class="target-value">50%</span>
+            <span class="target-text">Reduction in pesticide risk by 2050</span>
+          </div>
+          <div class="target-item">
+            <span class="target-value">$500bn/yr</span>
+            <span class="target-text">Harmful subsidies eliminated or reformed</span>
+          </div>
+        </div>
+        <p class="source-tag fade-up" data-delay="400">Source: Nature Security Assessment ·p.5</p>
+        <p class="body-text cta-note fade-up" data-delay="450">It would also be necessary to meet the Paris climate agreement target of limiting warming to 1.5&deg;C.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── App (ES module) ──────────────────────────────────────── -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

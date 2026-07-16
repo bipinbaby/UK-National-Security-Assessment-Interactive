@@ -1,0 +1,145 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "amazon",
+        "name": "Amazon Rainforest",
+        "region": "Latin America",
+        "number": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-75, 5], [-73, 8], [-62, 8], [-52, 4], [-48, -2],
+          [-50, -8], [-52, -14], [-57, -16], [-63, -14], [-68, -12],
+          [-72, -8], [-76, -2], [-75, 5]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "congo",
+        "name": "Congo Basin",
+        "region": "Africa",
+        "number": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [9, 4], [12, 6], [18, 5], [24, 5], [30, 3],
+          [30, -1], [29, -5], [26, -6], [22, -5], [17, -4],
+          [13, -3], [9, 0], [9, 4]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "coralReefs",
+        "name": "Coral Reefs",
+        "region": "SE Asia",
+        "number": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [95, 10], [105, 12], [115, 8], [125, 10], [135, 5],
+          [140, 0], [135, -8], [128, -10], [120, -8], [112, -6],
+          [105, -4], [98, 2], [95, 10]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mangroves",
+        "name": "Mangroves",
+        "region": "SE Asia",
+        "number": 4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [88, 22], [92, 20], [97, 16], [100, 12], [104, 8],
+          [108, 4], [105, 0], [100, 2], [95, 5], [90, 10],
+          [87, 16], [88, 22]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "himalayas",
+        "name": "Himalayas",
+        "region": "Asia",
+        "number": 5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [70, 36], [75, 38], [82, 37], [88, 35], [95, 32],
+          [100, 28], [98, 26], [92, 27], [85, 27], [78, 28],
+          [72, 30], [70, 36]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "borealRussia",
+        "name": "Boreal Forests",
+        "region": "Russia",
+        "number": 6
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [30, 70], [60, 68], [90, 66], [120, 64], [150, 62],
+          [170, 60], [170, 52], [150, 54], [120, 56], [90, 55],
+          [60, 56], [40, 58], [30, 62], [30, 70]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "borealCanada",
+        "name": "Boreal Forests",
+        "region": "Canada",
+        "number": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-140, 65], [-120, 66], [-100, 64], [-80, 60], [-60, 55],
+          [-55, 50], [-65, 48], [-80, 50], [-95, 50], [-110, 52],
+          [-125, 54], [-135, 58], [-140, 65]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uk",
+        "name": "United Kingdom",
+        "region": "Europe",
+        "number": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-5.5, 50], [-5, 50], [-3, 50.5], [0, 50.8], [1.5, 51],
+          [1.8, 52], [1.2, 53], [0.5, 53.5], [-0.5, 54.5],
+          [-3, 55], [-4, 56], [-5, 57], [-5.5, 57.8],
+          [-5, 58.5], [-3, 58.7], [-1.8, 57.7],
+          [-3, 56.5], [-5, 55.5], [-4.5, 54],
+          [-3.5, 53.5], [-3, 53], [-4, 52.5], [-5, 52],
+          [-5.5, 51.5], [-5.5, 50]
+        ]]
+      }
+    }
+  ]
+}
